@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "hardin-a235281-diagonal-recurrence",
-  "version": 2,
-  "repository_url": "https://github.com/mathesis-papers/hardin-a235281-diagonal-recurrence",
-  "site_url": "https://papers.trureturing.org/hardin-a235281-diagonal-recurrence/",
   "doi": null,
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/hardin-a235281-diagonal-recurrence",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/hardin-a235281-diagonal-recurrence/",
   "slides": [],
-  "visualizations": []
+  "version": 2,
+  "visualizations": [],
+  "work": "hardin-a235281-diagonal-recurrence"
 }
