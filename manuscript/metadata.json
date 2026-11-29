@@ -1,0 +1,19 @@
+{
+  "id": "hardin-a235281-diagonal-recurrence",
+  "revision": 2,
+  "problem_ids": [
+    "hardin-a235281-diagonal-recurrence",
+    "hardin-a235289-common-recurrence",
+    "hardin-a235289-alphabet-comparison"
+  ],
+  "topic": "The diagonal, slice and alphabet identities for literal constant-stress arrays",
+  "title": "Hardin's recurrences for constant-stress arrays",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We prove R. H. Hardin's empirical diagonal recurrence (OEIS A235281, revision 9, FORMULA, line 5 of the fixed sequence file) at every positive base index by deriving a closed rectangular count from adjacent-sum profiles and transposition. The minimal orders are seven for the diagonal, three for the width-two slice and six for all wider slices, even on tails. The count proves Colin Barker's formulas for the first two columns and is unchanged for every alphabet maximum M ≥ 3 when the stress is 2M − 2.",
+  "summary": "Written proofs give the explicit count, the arbitrary-alphabet equality, the width-two cubic, the minimal orders and the slice generating functions. Lean proves the four-symbol seven-lag diagonal recurrence, the common six-lag recurrence along either coordinate, and equality for M = 3, 4, 5, 6; supporting lemmas establish a rectangular decomposition and the general reduction to a sum-two count.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/1afc38594e143b1505d735bbb09b9783b3bebb7e/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA235281DiagonalRecurrence.lean#L339"
+}

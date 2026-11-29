@@ -1,0 +1,5 @@
+Literal block counts agree with Theorem 1 on 162 rectangles: 3 <= M <= 8, 2 <= h <= 10, 2 <= w <= 4.
+Seven-lag identity agrees with the formula at base indices 1 through 32.
+Determinant of (a(i+j+1)) for 0 <= i,j <= 6: -6522981580800.
+The width-two and width-three generating functions agree through degree 40.
+Slice recurrences agree through height 41 for widths 2 through 12; their first Hankel matrices of orders three and six are nonsingular, respectively.

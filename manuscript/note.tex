@@ -1,0 +1,238 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Hardin's recurrences for constant-stress arrays},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Enumerative combinatorics; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Hardin's recurrences for constant-stress arrays}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\[-1pt]\small ChronoAI Pte Ltd, Singapore}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove R. H. Hardin's empirical diagonal recurrence (OEIS A235281, revision~9,
+FORMULA, line~5 of the fixed sequence file) at every positive base index by
+deriving a closed rectangular count from adjacent-sum profiles and transposition.
+The formula shows that order seven is minimal even on a tail and gives the
+row and column recurrences in the companion entry, with minimal orders
+three at thickness two and six at greater thickness. It also proves Colin
+Barker's generating functions for the first two columns. A checkerboard
+substitution also proves that the count is unchanged for every alphabet
+maximum $M\ge3$ when the stress is $2M-2$.
+\end{abstract}
+
+For integers $h,w\ge2$ and $M\ge3$, let $N_M(h,w)$ count indexed $h\times w$
+arrays on $\{0,\ldots,M\}$ in which every contiguous $2\times2$ block has
+absolute difference $2M-2$ between its diagonal and antidiagonal sums. There
+is no quotient by symmetries. Hardin lists the square counts and their
+empirical recurrence in \cite[FORMULA]{diagonal}. His rectangular table
+\cite[FORMULA and COMMENT]{rectangular} gives separate observations for the
+diagonal, coordinate slices, and comparisons between alphabets. The
+square sequence is $a(m)=N_3(m+1,m+1)$, $m\ge1$; a recurrence along a fixed
+row or column does not by itself give a recurrence along this diagonal.
+
+\section{The rectangular count}
+Define $P_h(p,q)=p^{\lceil h/2\rceil}q^{\lfloor h/2\rfloor}$ and put
+\[
+ W_h=P_h(1,3)+P_h(3,1),\qquad V_h=P_h(1,2)+P_h(2,1),\qquad U_h=2^h+W_h.
+\]
+\begin{theorem}\label{thm:main}
+For all integers $h,w\ge2$ and $M\ge3$,
+\begin{equation}\label{eq:count}
+ N_M(h,w)=2\bigl(U_h+U_w-10+(V_h-4)(V_w-4)\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Complement the entries on one checkerboard colour, replacing $x$ by $M-x$.
+In each block the two complemented cells form one diagonal, so the transformed
+block sum is $2M$ plus or minus the original signed diagonal difference.
+Thus every transformed block has sum $2$ or $4M-2$. Two edge-sharing blocks
+have sums differing by at most $2M$, since their common cells cancel. But
+$(4M-2)-2>2M$ for $M\ge3$. The grid of blocks is connected, including when
+one dimension is two, so all block sums agree. Complementing all entries
+interchanges the two cases. In the sum-two case every entry is at most two
+because every cell lies in a block. Consequently $N_M(h,w)=2L(h,w)$, where
+$L(h,w)$ counts arrays on $\{0,1,2\}$ with every block sum equal to two.
+
+In the sum-two case, record the first row's adjacent sums as a profile
+$s\in\{0,1,2\}^{w-1}$, and write $\bar s=2-s$ coordinatewise. The other rows
+must alternate between profiles $\bar s$ and $s$, as vertically consecutive
+edge sums add to two. Conversely any choice of rows realizing this alternation
+works. If $b(s)$ counts rows of profile $s$, the contribution to $L(h,w)$ is
+$P_h(b(s),b(\bar s))$. The constant profiles $0,1,2$ have respectively
+$1,2,3$ rows: the first edge has that many ordered realizations, each of which
+extends uniquely by alternation. Their total contribution is $U_h$.
+
+For a nonconstant profile, specifying the two entries at any edge determines
+the entire row by successive subtraction. An edge of sum zero therefore
+forces $b(s)\le1$; if there is an edge of sum two then $b(\bar s)\le1$.
+If both sums occur, both bounds apply; otherwise the nonconstant profile
+contains a sum-one edge, which bounds both counts by two, and a zero or a
+two edge, which bounds at least one by one. The only positive pairs are
+$(1,1),(1,2),(2,1)$. Let $C_w$ count the first type and $D_w$ the second type
+among the nonconstant profiles. Complementing the profile is an involution,
+so there are $D_w$ of the third type as well. Thus
+\[
+ L(h,w)=U_h+C_w+D_wV_h.
+\]
+At width two all profiles are constant. Transposition therefore gives
+$L(2,w)=L(w,2)=U_w$. As $U_2=10$ and $V_2=4$, substitution yields
+\[
+ L(h,w)=U_h+U_w-10+D_w(V_h-4).
+\]
+At width three the nonconstant profiles come in complementary pairs:
+$(0,1)$ with $(2,1)$, $(1,0)$ with $(1,2)$, and $(0,2)$ with $(2,0)$.
+Their row-count pairs in that order are $(1,2),(1,2),(1,1)$, by choosing the
+middle entry and determining its neighbours. Hence $D_3=2$. Since $V_3=6$,
+transposing $L(3,w)$ gives $2D_w=2(V_w-4)$. This proves \eqref{eq:count}.
+\end{proof}
+
+Hardin's earlier sequence A145012 \cite[NAME and OFFSET]{sums} counts half
+the number of nonnegative integer $h\times h$ arrays with all contiguous
+$2\times2$ block sums equal to two, for $h\ge2$. Every cell belongs to a block
+and so is at most two. Thus, writing $b(h)$ for A145012, we have
+$b(h)=L(h,h)/2$ and $a(m)=4b(m+1)$ for all $m\ge1$. In particular, the
+diagonal recurrence and its minimal order below apply to A145012 with
+the first left index shifted to nine.
+
+\section{Recurrences and minimal diagonal order}
+Let $E$ denote the forward shift in the varying index.
+\begin{corollary}\label{cor:recurrences}
+The diagonal satisfies, for every $m\ge1$,
+\begin{align*}
+ a(m+7)={}&a(m+6)+9a(m+5)-9a(m+4)-26a(m+3)\\
+          &{}+26a(m+2)+24a(m+1)-24a(m).
+\end{align*}
+No nonzero homogeneous constant-coefficient recurrence of smaller order
+holds even eventually. For a fixed width $w\ge2$ the height sequence is
+annihilated by $(E-2)(E^2-3)(E-1)(E^2-2)$; at $w=2$ it is annihilated
+by $(E-2)(E^2-3)$. By transposition the same holds with height fixed.
+\end{corollary}
+
+\begin{proof}
+Set $h=m+1$ and use \eqref{eq:count} to expand
+\[
+ a(m)=4\cdot2^h+4W_h+2V_h^2-16V_h+12.
+\]
+The two-step multipliers of $2^h,W_h,V_h,V_h^2$ are $4,3,2,4$,
+respectively. Thus $(E-1)(E^2-2)(E^2-3)(E^2-4)$ annihilates $a$;
+expanding gives the displayed recurrence, whose first left index is eight.
+
+For minimality, the terms $4\cdot2^h+2V_h^2$ combine to
+$\tfrac{25}{2}2^h-\tfrac12(-2)^h$: the coefficient of $2^h$ is $12$ for
+even $h$ and $13$ for odd $h$. The sequence $W_h$ has both bases
+$\sqrt3,-\sqrt3$, because $W_3/W_2=2$ is neither $\sqrt3$ nor $-\sqrt3$.
+Similarly $V_h$ has both bases $\sqrt2,-\sqrt2$, since $V_3/V_2=3/2$ is
+neither root. Indeed each two-step relation has these two exponential
+solutions as a basis, determined by the values at $h=2,3$. Including the
+constant $12$, the seven distinct nonzero bases all have nonzero
+coefficients. If a polynomial in $E$ annihilates a tail, evaluating its
+action at seven consecutive indices of that tail yields a Vandermonde
+system (with columns scaled by nonzero powers of the bases). It forces
+the polynomial to vanish at all seven bases, hence its degree is at
+least seven.
+
+For fixed $w$, \eqref{eq:count} is a linear combination of $2^h$, $W_h$,
+$V_h$ and a constant. When $w=2$ only $2^h$ and $W_h$ remain. The slice
+polynomials therefore annihilate the indicated sequences. Expanding gives
+$E^6-3E^5-3E^4+15E^3-4E^2-18E+12$ and $E^3-2E^2-3E+6$,
+respectively, as in \cite[FORMULA]{rectangular} (where $k=w-1$).
+\end{proof}
+
+\begin{corollary}\label{cor:slices}
+The minimal slice orders, even on tails, are three for width two and six
+for every width $w\ge3$. For an indeterminate $z$ and
+$K_w=U_w+6-4V_w$, the slice generating function is
+\begin{equation}\label{eq:gf}
+\sum_{n\ge1} N_M(n+1,w)z^n=
+2\left(\frac{4z}{1-2z}+\frac{6z+12z^2}{1-3z^2}
++(V_w-4)\frac{4z+6z^2}{1-2z^2}+K_w\frac{z}{1-z}\right).
+\end{equation}
+The cases $w=2,3$ prove Barker's generating functions
+\cite[FORMULA]{barker2,barker3}; $w=2$ also proves his explicit term formula.
+\end{corollary}
+
+\begin{proof}
+Expanding \eqref{eq:count} gives $2(2^h+W_h+(V_w-4)V_h+K_w)$.
+The factors $1-3z^2$ and $1-2z^2$ in \eqref{eq:gf} sum the
+two parity subsequences of $W_{n+1}$ and $V_{n+1}$, respectively.
+For $w=2$, $(V_2-4,K_2)=(0,0)$, leaving three distinct bases
+$2,\sqrt3,-\sqrt3$ with nonzero coefficients. For $w\ge3$,
+$V_w>4$ since $V_3=6$, $V_4=8$ and $V_{w+2}=2V_w$.
+Also $K_3=2$, $K_4=8$, and
+$K_{w+2}-2K_w=2^{w+1}+W_w-6>0$. The bases $1,\sqrt2,-\sqrt2$
+therefore occur as well. The Vandermonde argument of
+Corollary~\ref{cor:recurrences} proves both minimality claims.
+
+Putting $w=2,3$ over common denominators in \eqref{eq:gf} yields
+\begin{align*}
+\sum_{n\ge1} N_M(n+1,2)z^n
+ &=\frac{4z(5-18z^2)}{(1-2z)(1-3z^2)},\\
+\sum_{n\ge1} N_M(n+1,3)z^n
+ &=\frac{4z(10-13z-55z^2+68z^3+72z^4-84z^5)}
+ {(1-z)(1-2z)(1-2z^2)(1-3z^2)}.
+\end{align*}
+Finally, $N_M(n+1,2)=2^{n+2}+2W_{n+1}$, with $2W_{n+1}$ equal
+to $12\cdot3^{(n-1)/2}$ for odd $n$ and $8\cdot3^{n/2}$ for even $n$.
+These are the two parities of Barker's explicit term formula.
+\end{proof}
+
+\section{Verification scope}
+The Lean declarations cover the following identities.
+\begin{itemize}
+\item \texttt{HardinA235281DiagonalRecurrence.result}
+\href{https://github.com/the-omega-institute/trureturing/blob/1afc38594e143b1505d735bbb09b9783b3bebb7e/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA235281DiagonalRecurrence.lean#L339}{proves the seven-lag identity}
+for the literal four-symbol count at $m\ge1$.
+\item \texttt{HardinA235289Recurrence.result}
+\href{https://github.com/the-omega-institute/trureturing/blob/1afc38594e143b1505d735bbb09b9783b3bebb7e/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA235289Recurrence.lean#L488}{proves the six-lag identity}
+along either coordinate at positive indices, including width two.
+\item \texttt{HardinA235289Alphabet.result}
+\href{https://github.com/the-omega-institute/trureturing/blob/e954a659046a262ed8dded54ad81a6257d156554/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA235289Alphabet.lean#L217}{proves equality of the four counts}
+for $M=3,4,5,6$ and all positive indices.
+\end{itemize}
+In the same files, the lemmas \texttt{T\_from\_width\_two} and
+\texttt{coefficient\_from\_width\_three} give the four-symbol rectangular
+decomposition and coefficient relation before evaluating the width-three
+coefficient. The lemma \texttt{count\_eq} reduces the count to twice the
+sum-two count for every $M\ge3$. The written proofs give the explicit
+closed formula, the arbitrary-$M$ comparison with the four-symbol count,
+the width-two cubic, the minimal orders and the generating functions.
+Direct integer counts from the original block condition agree with \eqref{eq:count} for
+$3\le M\le8$, $2\le h\le10$ and $2\le w\le4$.
+
+\begin{thebibliography}{9}
+\bibitem{diagonal} R. H. Hardin, square arrays of constant stress,
+\emph{The On-Line Encyclopedia of Integer Sequences}, A235281 (2014),
+revision 9 (20 June 2022), FORMULA and OFFSET.
+\href{https://oeis.org/A235281}{Entry};
+\href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A235/A235281.seq#L4-L15}{fixed revision}.
+\bibitem{rectangular} R. H. Hardin, rectangular arrays of constant stress,
+\emph{The On-Line Encyclopedia of Integer Sequences}, A235289 (2014),
+revision 7 (18 June 2022), COMMENT on alphabet comparison and FORMULA
+(diagonal and both slice recurrences).
+\href{https://oeis.org/A235289}{Entry};
+\href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A235/A235289.seq#L17-L22}{fixed revision}.
+\bibitem{barker2} R. H. Hardin, first column of the rectangular count,
+\emph{OEIS} A235282, revision 10 (18 June 2022), FORMULA, including
+Colin Barker's two conjectures (18 October 2018).
+\href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A235/A235282.seq#L7-L11}{Fixed revision}.
+\bibitem{barker3} R. H. Hardin, second column of the rectangular count,
+\emph{OEIS} A235283, revision 12 (18 June 2022), FORMULA, including
+Colin Barker's empirical generating function (18 October 2018).
+\href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A235/A235283.seq#L7-L8}{Fixed revision}.
+\bibitem{sums} R. H. Hardin, square arrays with block sum two,
+\emph{OEIS} A145012 (29 September 2008), revision 3, NAME and OFFSET.
+\href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A145/A145012.seq#L3-L7}{Fixed revision}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

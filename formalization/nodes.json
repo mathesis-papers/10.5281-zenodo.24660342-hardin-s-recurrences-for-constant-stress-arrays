@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:hardin-a235281-diagonal-recurrence:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "1afc38594e143b1505d735bbb09b9783b3bebb7e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1afc38594e143b1505d735bbb09b9783b3bebb7e/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA235281DiagonalRecurrence.lean#L339"
+      },
+      "lineage": "collected:hardin-a235281-diagonal-recurrence:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin-a235281-diagonal-recurrence",
+      "scope": "in_scope",
+      "statement": "For all integers $h,w\\ge2$ and $M\\ge3$,\n\\begin{equation}\n N_M(h,w)=2\\bigl(U_h+U_w-10+(V_h-4)(V_w-4)\\bigr).\n\\end{equation}",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hardin's recurrences for constant-stress arrays",
+      "toolchain": null,
+      "version": 2,
+      "work": "hardin-a235281-diagonal-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:hardin-a235281-diagonal-recurrence:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "1afc38594e143b1505d735bbb09b9783b3bebb7e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1afc38594e143b1505d735bbb09b9783b3bebb7e/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA235281DiagonalRecurrence.lean#L339"
+      },
+      "lineage": "collected:hardin-a235281-diagonal-recurrence:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin-a235281-diagonal-recurrence",
+      "scope": "in_scope",
+      "statement": "The diagonal satisfies, for every $m\\ge1$,\n\\begin{align*}\n a(m+7)={}&a(m+6)+9a(m+5)-9a(m+4)-26a(m+3)\\\\\n          &{}+26a(m+2)+24a(m+1)-24a(m).\n\\end{align*}\nNo nonzero homogeneous constant-coefficient recurrence of smaller order\nholds even eventually. For a fixed width $w\\ge2$ the height sequence is\nannihilated by $(E-2)(E^2-3)(E-1)(E^2-2)$; at $w=2$ it is annihilated\nby $(E-2)(E^2-3)$. By transposition the same holds with height fixed.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hardin's recurrences for constant-stress arrays",
+      "toolchain": null,
+      "version": 2,
+      "work": "hardin-a235281-diagonal-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:hardin-a235281-diagonal-recurrence:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "1afc38594e143b1505d735bbb09b9783b3bebb7e",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/1afc38594e143b1505d735bbb09b9783b3bebb7e/D5/S3/Combinatorics/TraceAvoidingArrays/Recurrence/HardinA235281DiagonalRecurrence.lean#L339"
+      },
+      "lineage": "collected:hardin-a235281-diagonal-recurrence:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin-a235281-diagonal-recurrence",
+      "scope": "in_scope",
+      "statement": "The minimal slice orders, even on tails, are three for width two and six\nfor every width $w\\ge3$. For an indeterminate $z$ and\n$K_w=U_w+6-4V_w$, the slice generating function is\n\\begin{equation}\n\\sum_{n\\ge1} N_M(n+1,w)z^n=\n2\\left(\\frac{4z}{1-2z}+\\frac{6z+12z^2}{1-3z^2}\n+(V_w-4)\\frac{4z+6z^2}{1-2z^2}+K_w\\frac{z}{1-z}\\right).\n\\end{equation}\nThe cases $w=2,3$ prove Barker's generating functions\n\\cite[FORMULA]{barker2,barker3}; $w=2$ also proves his explicit term formula.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Hardin's recurrences for constant-stress arrays",
+      "toolchain": null,
+      "version": 2,
+      "work": "hardin-a235281-diagonal-recurrence"
+    }
+  ]
+}
